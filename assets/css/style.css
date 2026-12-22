@@ -1088,3 +1088,37 @@ footer .sf-social .sf-social-icon:focus-visible{outline:2px solid #75b7ff;outlin
 #homeSlider .banner-cta{display:inline-flex;align-items:center;gap:.3rem;margin-top:6px;padding:7px 14px;border:1px solid rgba(255,255,255,.4);background:rgba(13,23,42,.56);border-radius:50px;color:#fff;text-decoration:none;font-size:.8rem;font-weight:600;transition:background .2s ease,transform .2s ease}
 #homeSlider .banner-cta:hover{background:rgba(31,78,121,.8);transform:translateY(-2px)}
 @media(max-width:760px){#homeSlider .hero-game-logo{max-width:150px!important;max-height:72px!important}#homeSlider .banner-cta{padding:5px 10px;font-size:.72rem}}
+
+
+/* December 2026: videos, news with images, status badge, more games */
+[hidden]{display:none!important}
+.status-badge{display:inline-block;padding:6px 11px;border-radius:8px;background:rgba(255,193,92,.14);color:#ffd08a;font-size:.8rem;font-weight:700}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#moreVideos:not(:empty){margin-top:28px}
+.video-thumb{display:grid;place-items:center;width:100%;aspect-ratio:16/9;border:1px solid rgba(108,182,255,.22);border-radius:14px;background:#0b1624 center/cover no-repeat;padding:0;cursor:pointer;color:#fff}
+.video-play{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:rgba(5,12,22,.78);transition:background .2s ease}
+.video-play svg{width:30px;height:30px}
+.video-thumb:hover .video-play{background:#0b72d9}
+.video-thumb:focus-visible{outline:3px solid #83c9ff;outline-offset:3px}
+.video-card h3{font-size:1.08rem;line-height:1.35;margin:13px 0 4px}
+.video-card p{margin:0;color:var(--muted);font-size:.92rem}
+.channel-link{display:inline-block;margin-top:28px;color:#9bd6ff;font-weight:700}
+.channel-link:hover{text-decoration:underline}
+.news-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#11161d}
+.news-item img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.news-item>div{padding:22px 24px 26px}
+.news-item time{color:#9fb2c6;font-size:.88rem}
+.news-item h3{font-size:1.4rem;line-height:1.25;margin:8px 0 10px}
+.news-item p{color:#b9c4d0;line-height:1.6;margin:0 0 14px}
+.news-item a{color:#9bd6ff;font-weight:700}
+.news-item a:hover{text-decoration:underline}
+.more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,220px));gap:18px}
+.more-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.more-grid span{display:block;margin-top:10px;font-weight:700;line-height:1.35}
+.more-grid a:hover span{color:#9bd6ff}
+main>.section{padding-top:64px;padding-bottom:64px}
+@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.video-grid{grid-template-columns:1fr}.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main>.section{padding-top:44px;padding-bottom:44px}}
+/* Store buttons were hidden on game pages by the older banner rules. */
+.detail-content .hero-store-row{display:flex!important}
+@media(max-width:760px){#homeSlider .hero-slide-bg::after{background:linear-gradient(90deg,rgba(2,7,14,.88) 30%,rgba(2,7,14,.35))!important}}

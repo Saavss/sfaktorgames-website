@@ -5,7 +5,7 @@ async function loadCmsContent(){
       db.from("games").select("*").order("sort_order",{ascending:true}),
       db.from("banners").select("*").order("sort_order",{ascending:true}),
       db.from("site_settings").select("*").eq("id",1).maybeSingle(),
-      db.from("news").select("*").order("created_at",{ascending:false}).limit(6)
+      db.from("news").select("*").order("created_at",{ascending:false}).limit(12)
     ]);
 
     if(settings){
@@ -31,7 +31,11 @@ async function loadCmsContent(){
       sfaktorPublicGames=games;
 
       renderGameGrid(games);
+      renderVideos(games);
     }
+    const channel=document.getElementById("channelLink");
+    if(channel&&settings&&settings.youtube_url){channel.href=safeUrl(settings.youtube_url);channel.hidden=false}
+    if(news&&news.length){sfaktorPublicNews=news;renderNews(news)}
   }catch(e){
     console.warn("CMS yüklenemedi:",e);
   }
@@ -51,6 +55,37 @@ function storeLinks(game, cls="hero-store-btn"){
 
 let sfaktorPublicGames=[];
 let sfaktorPublicBanners=[];
+let sfaktorPublicNews=[];
+function statusBadge(g){
+  if(!g.status||g.status==="Published")return "";
+  return `<span class="status-badge">${safe(sfWord(g.status,currentSiteLang()))}</span>`;
+}
+function renderVideos(games){
+  const grid=document.getElementById("videoGrid");if(!grid)return;
+  const lang=currentSiteLang(),cards=[];
+  for(const g of games){
+    const name=localizedGame(g,"title");
+    const list=[...(g.trailer_url?[{url:g.trailer_url,title:name}]:[]),...(g.videos||[])];
+    // Vertical Shorts stay on the game page.
+    for(const v of list)if(!/\/shorts\//.test(v.url||"")){const c=sfVideoCard(v,name,lang);if(c)cards.push(c)}
+  }
+  grid.replaceChildren(...cards.slice(0,6));
+  document.getElementById("videos").hidden=!cards.length;
+  document.querySelectorAll('a[href="#videos"]').forEach(a=>a.hidden=!cards.length);
+}
+function renderNews(news){
+  const grid=document.getElementById("newsGrid");if(!grid)return;
+  const lang=currentSiteLang();
+  const sorted=[...news].sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||""))||(a.sort_order||0)-(b.sort_order||0));
+  grid.innerHTML=sorted.slice(0,6).map(n=>{
+    const link=bannerLink(n.link_url),d=new Date(n.created_at+"T12:00:00");
+    const date=isNaN(d)?"":new Intl.DateTimeFormat(lang,{day:"numeric",month:"long",year:"numeric"}).format(d);
+    const ext=/^https?:/i.test(link)?' target="_blank" rel="noopener noreferrer"':"";
+    return `<article class="news-item">${n.image_url?`<img src="${safeUrl(n.image_url)}" alt="" loading="lazy">`:""}
+      <div><time datetime="${safe(n.created_at)}">${safe(date)}</time><h3>${safe(localizedGame(n,"title"))}</h3><p>${safe(localizedGame(n,"text"))}</p>
+      ${link?`<a href="${safe(link)}"${ext}>${safe(sfWord("read",lang))} →</a>`:""}</div></article>`;
+  }).join("");
+}
 function bannerLink(url){
  if(!url)return '';
  if(/^https?:\/\//i.test(url)){try{const u=new URL(url);return u.href}catch{return ''}}
@@ -79,7 +114,7 @@ function renderHeroSlider(banners){
     ${linkedLogo}
     <h2 class="hero-banner-slogan">${title}</h2>
     ${desc?`<p class="hero-banner-desc">${desc}</p>`:''}
-    ${link?`<a class="banner-cta" href="${safe(link)}"${target}>${safe(currentSiteLang()==='tr'?'Detayları Gör':currentSiteLang()==='de'?'Mehr erfahren':'Learn more')} →</a>`:''}
+    ${link?`<a class="banner-cta" href="${safe(link)}"${target}>${safe(sfWord('details',currentSiteLang()))} →</a>`:''}
     </div></div></article>`;
  }).join('');
  const dots=document.getElementById('sliderDots');
@@ -98,7 +133,7 @@ function renderGameGrid(games){
     return `<article class="game-card reveal ${i%2?"reveal-delay-1":""}">
       <a href="${gamePageUrl(g)}" class="game-art" ${background} aria-label="${title}"><span class="game-art-shine"></span></a>
       <div class="game-content"><h3><a href="${gamePageUrl(g)}">${title}</a></h3>
-      ${links?`<div class="card-store-links">${links}</div>`:""}</div>
+      ${links?`<div class="card-store-links">${links}</div>`:statusBadge(g)}</div>
     </article>`;
   }).join("");
   document.dispatchEvent(new CustomEvent("sfaktorContentReady"));
@@ -116,7 +151,7 @@ function safeUrl(v=""){if(/^assets\/uploads\/[a-zA-Z0-9_./-]+$/.test(v)&&!v.incl
 
 
 function currentSiteLang(){
-  return localStorage.getItem("sfaktor_lang") || document.documentElement.lang || "tr";
+  return sfSavedLang() || document.documentElement.lang || "tr";
 }
 function localizedGame(g, field){
   const lang=currentSiteLang();
@@ -128,5 +163,6 @@ document.addEventListener("DOMContentLoaded",loadCmsContent);
 // Refresh banner and game card translations without refreshing the page.
 document.addEventListener("sfaktorLanguageChanged",()=>{
   renderHeroSlider(sfaktorPublicBanners.filter(b=>b.active!==false));
-  if(sfaktorPublicGames.length)renderGameGrid(sfaktorPublicGames);
+  if(sfaktorPublicGames.length){renderGameGrid(sfaktorPublicGames);renderVideos(sfaktorPublicGames);}
+  if(sfaktorPublicNews.length)renderNews(sfaktorPublicNews);
 });

@@ -19,10 +19,10 @@
     .detail-rich ul{padding-left:1.5rem;margin:0 0 1.5rem;list-style:disc}.detail-rich li{margin:.6rem 0;padding-left:.2rem}
     .detail-rich strong{color:#f4f8ff}.video-fallback{margin-top:14px;color:#a8bdd3;font-size:.95rem}
     .video-fallback a{color:#56adff;text-decoration:underline}.trailer-frame{max-width:1100px}
-    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid #183653;transition:.3s ease}
-    .gallery img:hover{transform:scale(1.02);border-color:#42b0ff}
-    @media(max-width:800px){.gallery{grid-template-columns:1fr}.detail-hero{min-height:75vh}}
+    .gallery{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}.gallery a{flex:none;scroll-snap-align:start;border-radius:12px}.hidden{display:none!important}
+    .gallery img{height:clamp(300px,44vw,480px);width:auto;max-width:none;border-radius:12px;border:1px solid #183653;transition:.3s ease}
+    .gallery img:hover{border-color:#42b0ff}
+    @media(max-width:800px){.detail-hero{min-height:75vh}}
   </style>
 </head>
 <body>
@@ -56,11 +56,15 @@
   </section>
   <section id="trailerSection" class="section reveal hidden">
     <div class="section-heading"><div><p class="eyebrow" data-detail-i18n="video">VİDEO</p><h2 data-detail-i18n="trailer">Oyun Fragmanı</h2></div></div>
-    <div id="trailerFrame" class="trailer-frame"></div><p class="video-fallback" id="videoHelp"></p>
+    <div id="trailerFrame" class="trailer-frame"></div><p class="video-fallback" id="videoHelp"></p><div id="moreVideos" class="video-grid"></div>
   </section>
   <section id="gallerySection" class="section reveal hidden">
     <div class="section-heading"><div><p class="eyebrow" data-detail-i18n="gallery">GALERİ</p><h2 data-detail-i18n="screens">Ekran Görüntüleri</h2></div></div>
     <div id="detailGallery" class="gallery"></div>
+  </section>
+  <section id="moreGames" class="section reveal hidden">
+    <div class="section-heading"><div><h2 data-detail-i18n="more">Diğer Oyunlarımız</h2></div></div>
+    <div id="moreGrid" class="more-grid"></div>
   </section>
 </main>
 
@@ -72,6 +76,7 @@
 <script src="assets/js/site-footer.js"></script>
 
 <script src="assets/js/preview-db.js"></script>
+<script src="assets/js/site-common.js"></script>
 <script src="assets/js/effects.js"></script>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
@@ -82,8 +87,8 @@ const safeUrl=v=>{if(/^assets\/uploads\/[a-zA-Z0-9_./-]+$/.test(v)&&!v.includes(
   const {data:g,error}=await db.from("games").select("*").eq("slug",slug).maybeSingle();
   if(error||!g){document.getElementById("detailTitle").innerHTML="<h1>Game not found.</h1>";return;}
   const requestedLang=new URLSearchParams(location.search).get("lang");
-  const lang=["tr","en","de","ko","pt","zh-CN","zh-TW"].includes(requestedLang)?requestedLang:(["tr","en","de","ko","pt","zh-CN","zh-TW"].includes(localStorage.getItem("sfaktor_lang"))?localStorage.getItem("sfaktor_lang"):"tr");
-  const words={tr:{games:"Oyunlar",about:"Hakkımızda",news:"Haberler",contact:"İletişim",aboutGame:"OYUN HAKKINDA",details:"Oyun Detayları",video:"VİDEO",trailer:"Oyun Fragmanı",gallery:"GALERİ",screens:"Ekran Görüntüleri",watch:"YouTube'da İzle",videoInfo:"Yerel önizlemede video oynatılmayabilir. YouTube'da açabilir veya GitHub Pages üzerinde deneyebilirsiniz."},en:{games:"Games",about:"About",news:"News",contact:"Contact",aboutGame:"ABOUT THE GAME",details:"Game Details",video:"VIDEO",trailer:"Game Trailer",gallery:"GALLERY",screens:"Screenshots",watch:"Watch on YouTube",videoInfo:"Video playback may be unavailable in local preview. Open on YouTube or test on GitHub Pages."},de:{games:"Spiele",about:"Über uns",news:"News",contact:"Kontakt",aboutGame:"ÜBER DAS SPIEL",details:"Spieldetails",video:"VIDEO",trailer:"Spieltrailer",gallery:"GALERIE",screens:"Screenshots",watch:"Auf YouTube ansehen",videoInfo:"In der lokalen Vorschau ist die Wiedergabe möglicherweise nicht verfügbar. Auf YouTube öffnen oder auf GitHub Pages testen."}};
+  const lang=sfPickLang(requestedLang);
+  const words={"tr": {"games": "Oyunlar", "about": "Hakkımızda", "news": "Haberler", "contact": "İletişim", "aboutGame": "OYUN HAKKINDA", "details": "Oyun Detayları", "video": "VİDEO", "trailer": "Videolar", "gallery": "GALERİ", "screens": "Oyundan Görseller", "watch": "YouTube'da İzle", "videoInfo": "", "more": "Diğer Oyunlarımız", "watchTrailer": "Fragmanı İzle"}, "en": {"games": "Games", "about": "About", "news": "News", "contact": "Contact", "aboutGame": "ABOUT THE GAME", "details": "Game Details", "video": "VIDEO", "trailer": "Videos", "gallery": "GALLERY", "screens": "Images From the Game", "watch": "Watch on YouTube", "videoInfo": "", "more": "More of Our Games", "watchTrailer": "Watch Trailer"}, "de": {"games": "Spiele", "about": "Über uns", "news": "News", "contact": "Kontakt", "aboutGame": "ÜBER DAS SPIEL", "details": "Spieldetails", "video": "VIDEO", "trailer": "Videos", "gallery": "GALERIE", "screens": "Bilder aus dem Spiel", "watch": "Auf YouTube ansehen", "videoInfo": "", "more": "Weitere Spiele von uns", "watchTrailer": "Trailer ansehen"}, "ko": {"games": "게임", "about": "소개", "news": "소식", "contact": "문의", "aboutGame": "게임 소개", "details": "게임 상세", "video": "동영상", "trailer": "동영상", "gallery": "갤러리", "screens": "게임 이미지", "watch": "YouTube에서 보기", "videoInfo": "", "more": "다른 게임", "watchTrailer": "트레일러 보기"}, "pt": {"games": "Jogos", "about": "Sobre", "news": "Notícias", "contact": "Contato", "aboutGame": "SOBRE O JOGO", "details": "Detalhes do Jogo", "video": "VÍDEO", "trailer": "Vídeos", "gallery": "GALERIA", "screens": "Imagens do Jogo", "watch": "Assistir no YouTube", "videoInfo": "", "more": "Outros Jogos", "watchTrailer": "Ver Trailer"}, "zh-CN": {"games": "游戏", "about": "关于我们", "news": "新闻", "contact": "联系我们", "aboutGame": "关于游戏", "details": "游戏详情", "video": "视频", "trailer": "视频", "gallery": "图库", "screens": "游戏图片", "watch": "在 YouTube 上观看", "videoInfo": "", "more": "我们的其他游戏", "watchTrailer": "观看预告片"}, "zh-TW": {"games": "遊戲", "about": "關於我們", "news": "新聞", "contact": "聯絡我們", "aboutGame": "關於遊戲", "details": "遊戲詳情", "video": "影片", "trailer": "影片", "gallery": "圖庫", "screens": "遊戲圖片", "watch": "在 YouTube 上觀看", "videoInfo": "", "more": "我們的其他遊戲", "watchTrailer": "觀看預告片"}};
   document.querySelectorAll('[data-detail-i18n]').forEach(el=>el.textContent=(words[lang]||words.en)[el.dataset.detailI18n]);
   document.getElementById('currentLang').textContent=lang.toUpperCase();
   document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{localStorage.setItem('sfaktor_lang',b.dataset.lang);const url=new URL(location.href);url.searchParams.set('lang',b.dataset.lang);location.href=url.href;}));
@@ -98,7 +103,7 @@ const safeUrl=v=>{if(/^assets\/uploads\/[a-zA-Z0-9_./-]+$/.test(v)&&!v.includes(
   const privacyLink=document.getElementById('gamePrivacyLink');if(privacyLink)privacyLink.href=(window.SFAKTOR_PREVIEW?'ONIZLEME-OYUN-GIZLILIK.html':'game-privacy.html')+'?game='+encodeURIComponent(g.slug);
   document.title=displayTitle+" | SFAKTOR GAMES";
   document.querySelector('meta[name="description"]').content=displayDescription;
-  document.getElementById("detailStatus").textContent=g.status||"SFAKTOR GAMES";
+  document.getElementById("detailStatus").textContent=g.status?sfWord(g.status,lang):"SFAKTOR GAMES";
   document.getElementById("detailDescription").textContent=displayDescription;
   function richText(value){
     const lines=String(value||'').replace(/\r\n?/g,'\n').split('\n');let html='',inList=false,paragraph=[];
@@ -117,26 +122,13 @@ const safeUrl=v=>{if(/^assets\/uploads\/[a-zA-Z0-9_./-]+$/.test(v)&&!v.includes(
   let stores="";if(g.google_play_url)stores+=`<a class="hero-store-btn" target="_blank" href="${safeUrl(g.google_play_url)}">Google Play</a>`;
   if(g.app_store_url)stores+=`<a class="hero-store-btn" target="_blank" href="${safeUrl(g.app_store_url)}">App Store</a>`;
   if(g.steam_url)stores+=`<a class="hero-store-btn" target="_blank" href="${safeUrl(g.steam_url)}">Steam</a>`;
-  if(g.trailer_url)stores+=`<a class="hero-detail-btn" target="_blank" href="${safeUrl(g.trailer_url)}">Watch Trailer ▶</a>`;
+  if(g.trailer_url)stores+=`<a class="hero-detail-btn" target="_blank" href="${safeUrl(g.trailer_url)}">${esc(words[lang].watchTrailer)} ▶</a>`;
   document.getElementById("detailStores").innerHTML=stores;
-  function youtubeId(value){
-    try{
-      const u=new URL(value);
-      const host=u.hostname.toLowerCase().replace(/^www\./,"");
-      let id="";
-      if(host==="youtu.be")id=u.pathname.split("/")[1]||"";
-      else if(host==="youtube.com"||host==="m.youtube.com"||host==="youtube-nocookie.com"){
-        if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
-        else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split("/")[2]||"";
-      }
-      return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
-    }catch{return null;}
-  }
-  const ytId=youtubeId(g.trailer_url||"");
+  const ytId=sfYoutubeId(g.trailer_url||"");
   if(ytId){
     document.getElementById("trailerSection").classList.remove("hidden");
     const iframe=document.createElement("iframe");
-    iframe.src="https://www.youtube.com/embed/"+ytId+"?rel=0";
+    iframe.src="https://www.youtube-nocookie.com/embed/"+ytId+"?rel=0";
     iframe.title=displayTitle+" trailer";
     iframe.loading="lazy";
     iframe.referrerPolicy="strict-origin-when-cross-origin";
@@ -148,7 +140,16 @@ const safeUrl=v=>{if(/^assets\/uploads\/[a-zA-Z0-9_./-]+$/.test(v)&&!v.includes(
       document.getElementById("trailerFrame").innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100%;min-height:220px"><a class="hero-store-btn" target="_blank" rel="noopener noreferrer" href="'+videoLink+'">▶ '+esc((words[lang]||words.en).watch)+'</a></div>';
     }else document.getElementById("trailerFrame").appendChild(iframe);
   }
-  if(g.screenshots?.length){document.getElementById("gallerySection").classList.remove("hidden");document.getElementById("detailGallery").innerHTML=g.screenshots.map(x=>`<img src="${safeUrl(x)}" alt="${esc(displayTitle)} screenshot">`).join("");}
+  const extra=(g.videos||[]).map(v=>sfVideoCard(v,"",lang)).filter(Boolean);
+  if(extra.length){document.getElementById("trailerSection").classList.remove("hidden");document.getElementById("moreVideos").replaceChildren(...extra);}
+  if(!ytId){document.getElementById("trailerFrame").remove();document.getElementById("videoHelp").remove();}
+  if(g.screenshots?.length){document.getElementById("gallerySection").classList.remove("hidden");document.getElementById("detailGallery").innerHTML=g.screenshots.map((x,i)=>`<a href="${safeUrl(x)}" target="_blank" rel="noopener"><img src="${safeUrl(x)}" alt="${esc(displayTitle)} ${i+1}" loading="lazy"></a>`).join("");}
+  const {data:all}=await db.from("games").select("*").order("sort_order",{ascending:true});
+  const others=(all||[]).filter(x=>x.slug!==g.slug).slice(0,4);
+  if(others.length){
+    document.getElementById("moreGames").classList.remove("hidden");
+    document.getElementById("moreGrid").innerHTML=others.map(x=>{const t=esc(x["title_"+lang]||x.title_en||x.title);return `<a href="${window.SFAKTOR_PREVIEW?"ONIZLEME-OYUN.html":"game.html"}?slug=${encodeURIComponent(x.slug)}&lang=${lang}"><img src="${safeUrl(x.cover_url)}" alt="" loading="lazy"><span>${t}</span></a>`}).join("");
+  }
   const {data:s}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();
   if(s?.logo_url)document.querySelectorAll(".brand").forEach(b=>b.innerHTML=`<img src="${safeUrl(s.logo_url)}" alt="SFAKTOR GAMES">`);
 })();

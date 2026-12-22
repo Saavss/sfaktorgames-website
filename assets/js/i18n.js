@@ -121,6 +121,7 @@ function setLanguage(lang) {
     const value = translations[lang][key];
     if (value !== undefined) el.innerHTML = value.replace(/\n/g, "<br>");
   });
+  document.querySelectorAll("[data-sf]").forEach(el => { el.textContent = sfWord(el.dataset.sf, lang); });
   const current = document.getElementById("currentLang");
   if (current) current.textContent = lang.toUpperCase();
   document.querySelector(".lang-menu")?.classList.remove("open");
@@ -129,7 +130,7 @@ function setLanguage(lang) {
 
 document.addEventListener("DOMContentLoaded", () => {
   const queryLang = new URLSearchParams(location.search).get("lang");
-  const saved = Object.keys(translations).includes(queryLang) ? queryLang : (localStorage.getItem("sfaktor_lang") || "tr");
+  const saved = sfPickLang(queryLang);
   setLanguage(saved);
 
   const btn = document.querySelector(".lang-btn");

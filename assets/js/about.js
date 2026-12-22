@@ -89,7 +89,7 @@ async function loadAbout(){
     const fav=safeAboutAsset(data.favicon_url);if(fav){const link=document.createElement('link');link.rel='icon';link.href=fav;document.head.appendChild(link)}
   }
  }catch(e){console.warn('About page data not loaded',e)}
- renderAbout(localStorage.getItem('sfaktor_lang')||'tr');
+ renderAbout(sfPickLang(new URLSearchParams(location.search).get('lang')));
 }
 document.addEventListener('DOMContentLoaded',()=>{loadAbout();const btn=document.querySelector('.menu-btn');btn?.addEventListener('click',()=>document.querySelector('.site-header nav')?.classList.toggle('open'))});
 document.addEventListener('sfaktorLanguageChanged',e=>renderAbout(e.detail.lang));

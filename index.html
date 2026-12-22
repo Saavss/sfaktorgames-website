@@ -4,7 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SFAKTOR GAMES | We Create Worlds</title>
-  <meta name="description" content="SFAKTOR GAMES - Mobile and PC games built to be remembered.">
+  <meta name="description" content="SFAKTOR GAMES: Foodie Match Travel, Car Tycoon: Merge & Race, MeowFront ve Zeyn Online oyunlarının bağımsız stüdyosu.">
+  <link rel="canonical" href="https://sfaktorgames.com/">
+  <link rel="icon" href="assets/uploads/brand/1794779885827-favicon--1-.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SFAKTOR GAMES">
+  <meta property="og:title" content="SFAKTOR GAMES | We Create Worlds">
+  <meta property="og:description" content="Foodie Match Travel, Car Tycoon, MeowFront, Zeyn Online.">
+  <meta property="og:url" content="https://sfaktorgames.com/">
+  <meta property="og:image" content="https://sfaktorgames.com/assets/uploads/brand/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -16,6 +25,7 @@
       <nav>
         <a href="#games" data-i18n="nav_games">Oyunlar</a>
         <a href="about.html" data-i18n="nav_about">Hakkımızda</a>
+        <a href="#videos" data-sf="videos">Videolar</a>
         <a href="#news" data-i18n="nav_news">Haberler</a>
         <a href="#contact" data-i18n="nav_contact">İletişim</a>
       </nav>
@@ -64,6 +74,18 @@
     </section>
 
 
+    <section id="videos" class="section reveal" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-sf="videosEyebrow">YOUTUBE</p>
+          <h2 data-sf="videos">Videolar</h2>
+        </div>
+        <p data-sf="videosDesc">Oyunlarımızdan görüntüler, etkinlikler ve yenilikler.</p>
+      </div>
+      <div id="videoGrid" class="video-grid"></div>
+      <a id="channelLink" class="channel-link" target="_blank" rel="noopener noreferrer" data-sf="channel" hidden>YouTube kanalımıza git</a>
+    </section>
+
     <section id="news" class="section reveal">
       <div class="section-heading">
         <div>
@@ -71,7 +93,7 @@
           <h2 data-i18n="news_title">Haberler</h2>
         </div>
       </div>
-      <div class="news-grid">
+      <div class="news-grid" id="newsGrid">
         <article class="news-card">
           <span data-i18n="news_badge1">Stüdyo Güncellemesi</span>
           <h3 data-i18n="news_h1">SFAKTOR GAMES web sitesi yayında.</h3>
@@ -88,7 +110,7 @@
     <section id="contact" class="section contact reveal">
       <p class="eyebrow" data-i18n="contact_eyebrow">İLETİŞİM</p>
       <h2 data-i18n="contact_title">Akılda kalan işler üretelim.</h2>
-      <a class="btn btn-primary" data-cms="contact_email" href="mailto:contact@sfaktorgames.com">contact@sfaktorgames.com</a>
+      <a class="btn btn-primary" data-cms="contact_email" href="mailto:sfaktorgames@gmail.com">sfaktorgames@gmail.com</a>
     </section>
   </main>
 
@@ -103,6 +125,7 @@
 <script src="assets/js/site-footer.js"></script>
 
   <script src="assets/js/preview-db.js"></script>
+  <script src="assets/js/site-common.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/cms-public.js"></script>
