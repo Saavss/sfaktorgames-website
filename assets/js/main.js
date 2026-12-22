@@ -43,12 +43,13 @@ if (menuBtn && nav) {
     rafPending=false;
     const probe=header.getBoundingClientRect().height+Math.min(120,window.innerHeight*.16);
     let active='';
-    for(const section of sections){if(section.getBoundingClientRect().top<=probe)active=section.id;}
+    for(const section of sections){if(section.hidden)continue;if(section.getBoundingClientRect().top<=probe)active=section.id;}
     activate(active);
   }
   window.addEventListener('scroll',()=>{
     if(!rafPending){rafPending=true;requestAnimationFrame(updateActive);}
   },{passive:true});
   window.addEventListener('resize',updateActive,{passive:true});
+  document.addEventListener('sfaktorContentReady',()=>requestAnimationFrame(updateActive));
   updateActive();
 })();
