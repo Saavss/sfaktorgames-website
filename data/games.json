@@ -176,13 +176,7 @@
     "cover_url": "assets/uploads/games/covers/meowfront-cover.webp",
     "logo_url": "assets/uploads/games/logos/meowfront-logo.webp",
     "detail_banner_url": "assets/uploads/games/details/meowfront-detail.webp",
-    "screenshots": [
-      "assets/uploads/games/screenshots/meowfront-1.webp",
-      "assets/uploads/games/screenshots/meowfront-2.webp",
-      "assets/uploads/games/screenshots/meowfront-3.webp",
-      "assets/uploads/games/screenshots/meowfront-4.webp",
-      "assets/uploads/games/screenshots/meowfront-5.webp"
-    ],
+    "screenshots": [],
     "sort_order": 3
   },
   {
@@ -229,12 +223,7 @@
     "cover_url": "assets/uploads/games/covers/zeyn-online-cover.webp",
     "logo_url": "assets/uploads/games/logos/zeyn-online-logo.webp",
     "detail_banner_url": "assets/uploads/games/details/zeyn-online-detail.webp",
-    "screenshots": [
-      "assets/uploads/games/screenshots/zeyn-online-1.webp",
-      "assets/uploads/games/screenshots/zeyn-online-2.webp",
-      "assets/uploads/games/screenshots/zeyn-online-3.webp",
-      "assets/uploads/games/screenshots/zeyn-online-4.webp"
-    ],
+    "screenshots": [],
     "sort_order": 4
   }
 ]
