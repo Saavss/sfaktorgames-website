@@ -104,7 +104,7 @@ function renderHeroSlider(banners){
   const bg=b.image_url?safeUrl(b.image_url):'';
   const link=bannerLink(b.link_url);
   const target=link&&/^https?:\/\//i.test(link)?' target="_blank" rel="noopener noreferrer"':'';
-  const linkedLogo=logo?`<img class="hero-game-logo" src="${logo}" alt="" loading="${i===0?'eager':'lazy'}">`:'';
+  const linkedLogo=logo?`<img class="hero-game-logo" src="${logo}" alt="" loading="eager">`:'';
   const background=`<div class="hero-slide-bg ${bg?'':'hero-no-image'}"${bg?` style="background-image:url(&quot;${safe(bg)}&quot;)"`:''}></div>`;
   return `<article class="hero-slide ${i===0?'active':''}" data-index="${i}" aria-hidden="${i!==0}">
     ${background}
