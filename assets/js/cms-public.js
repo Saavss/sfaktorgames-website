@@ -63,12 +63,10 @@ function statusBadge(g){
 function renderVideos(games){
   const grid=document.getElementById("videoGrid");if(!grid)return;
   const lang=currentSiteLang(),cards=[];
-  for(const g of games){
-    const name=localizedGame(g,"title");
-    const list=[...(g.trailer_url?[{url:g.trailer_url,title:name}]:[]),...(g.videos||[])];
-    // Vertical Shorts stay on the game page.
-    for(const v of list)if(!/\/shorts\//.test(v.url||"")){const c=sfVideoCard(v,name,lang);if(c)cards.push(c)}
-  }
+  // One video per game in turn. Vertical Shorts stay on the game page.
+  const queues=games.map(g=>[...(g.trailer_url?[{url:g.trailer_url,title:localizedGame(g,"title")}]:[]),...(g.videos||[])]
+    .filter(v=>!/\/shorts\//.test(v.url||"")).map(v=>[v,localizedGame(g,"title")]));
+  while(queues.some(q=>q.length))for(const q of queues)if(q.length){const c=sfVideoCard(...q.shift(),lang);if(c)cards.push(c)}
   grid.replaceChildren(...cards.slice(0,6));
   document.getElementById("videos").hidden=!cards.length;
   document.querySelectorAll('a[href="#videos"]').forEach(a=>a.hidden=!cards.length);

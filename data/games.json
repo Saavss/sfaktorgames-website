@@ -109,7 +109,7 @@
     "google_play_url": "https://play.google.com/store/apps/details?id=com.sfaktorgames.cartycoon",
     "app_store_url": null,
     "steam_url": null,
-    "trailer_url": null,
+    "trailer_url": "https://www.youtube.com/watch?v=9nGLRCjQF88",
     "cover_url": "assets/uploads/games/covers/cartycoon-cover.webp",
     "logo_url": "assets/uploads/games/logos/cartycoon-logo.webp",
     "screenshots": [
@@ -130,7 +130,17 @@
     "banner_slogan_pt": "Combine, Corra, Construa seu Império!",
     "banner_slogan_zh-CN": "合成、竞速、打造帝国！",
     "banner_slogan_zh-TW": "合成、競速、打造帝國！",
-    "detail_banner_url": "assets/uploads/games/details/cartycoon-detail.webp"
+    "detail_banner_url": "assets/uploads/games/details/cartycoon-detail.webp",
+    "videos": [
+      {
+        "url": "https://www.youtube.com/watch?v=ED_dOci0YBg",
+        "title": "Merge Cars, Unlock 52 Rides & Race!"
+      },
+      {
+        "url": "https://www.youtube.com/shorts/4HUCOhp5pYk",
+        "title": "Merge Cars & Unlock All 52!"
+      }
+    ]
   },
   {
     "slug": "meowfront",
